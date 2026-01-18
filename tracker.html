@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Трекер привычек на 31 день</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      padding: 24px;
+      color: #111;
+    }
+
+    .tracker {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .habit {
+      margin-bottom: 32px;
+    }
+
+    .habit-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .days label {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #4f46e5;
+      transition: width 0.3s ease;
+    }
+
+    .percent {
+      font-size: 12px;
+      margin-top: 4px;
+      text-align: right;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="tracker">
+  <h1>Трекер привычек • 31 день</h1>
+
+  <div class="habit" data-habit>
+    <div class="habit-title">🏃 Спорт</div>
+    <div class="days"></div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="percent">0%</div>
+  </div>
+
+  <div class="habit" data-habit>
+    <div class="habit-title">📚 Чтение книг</div>
+    <div class="days"></div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="percent">0%</div>
+  </div>
+
+  <div class="habit" data-habit>
+    <div class="habit-title">🌍 Изучение иностранного языка</div>
+    <div class="days"></div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="percent">0%</div>
+  </div>
+
+  <div class="habit" data-habit>
+    <div class="habit-title">🚶 Прогулка</div>
+    <div class="days"></div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="percent">0%</div>
+  </div>
+
+  <div class="habit" data-habit>
+    <div class="habit-title">🗂 Планирование</div>
+    <div class="days"></div>
+    <div class="progress-bar"><div class="progress"></div></div>
+    <div class="percent">0%</div>
+  </div>
+
+</div>
+
+<script>
+  const totalDays = 31;
+  const habits = document.querySelectorAll("[data-habit]");
+
+  habits.forEach(habit => {
+    const daysContainer = habit.querySelector(".days");
+
+    for (let i = 1; i <= totalDays; i++) {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="checkbox">
+        ${i}
+      `;
+      daysContainer.appendChild(label);
+    }
+  });
+
+  function updateProgress() {
+    habits.forEach(habit => {
+      const checks = habit.querySelectorAll("input[type='checkbox']");
+      const checked = habit.querySelectorAll("input[type='checkbox']:checked").length;
+      const percent = Math.round((checked / totalDays) * 100);
+
+      habit.querySelector(".progress").style.width = percent + "%";
+      habit.querySelector(".percent").textContent = percent + "%";
+    });
+  }
+
+  document.addEventListener("change", updateProgress);
+</script>
+
+</body>
+</html>
